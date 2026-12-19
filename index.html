@@ -379,4 +379,19 @@ render=function(){old();let a=$('app');a.classList.toggle('bg543-scope',page!=='
 if(page==='bookings'){a.querySelectorAll('section.card').forEach(c=>{c.classList.add('bg543-booking');let h=c.querySelector('h3');if(h)h.textContent=h.textContent.replace(/(\d{4})-(\d{2})-(\d{2})/, '$3.$2.$1');let bs=[...c.querySelectorAll('button')],move=bs.find(b=>b.textContent==='Перенести'),cancel=bs.find(b=>b.textContent==='Отменить'),help=bs.find(b=>b.textContent==='Помощь');if(move&&cancel){let row=document.createElement('div');row.className='bg543-actions';move.before(row);row.append(move,cancel);let id=Number((move.getAttribute('onclick')||'').match(/\d+/)?.[0]);let meta=document.createElement('div');meta.className='bg543-meta';let route=c.querySelector('a[href*="yandex"]');if(route){meta.append(route);c.querySelectorAll('p').forEach(p=>{if(!p.textContent.trim())p.remove()})}if(help)meta.append(help);let cal=document.createElement('button');cal.textContent='В календарь';cal.onclick=()=>bg543Calendar(id);meta.append(cal);row.after(meta);c.querySelectorAll('small').forEach(n=>{if(n.textContent.includes('Напоминания пока'))n.remove()})}});if(db.bookings.length){let b=document.createElement('button');b.className='alt';b.textContent='Очистить тестовые записи';b.onclick=bg543Clear;a.append(b)}}
 if(page==='profile'){let d=document.createElement('details');d.className='card bg543-guide';d.innerHTML='<summary>Как пользоваться BeautyGo</summary><ol><li>Выберите услуги и дату.</li><li>Найдите салон и мастеров.</li><li>Выберите свободное время.</li><li>Оформите бронь и оплату.</li><li>Управляйте визитом в разделе «Записи».</li></ol><small>Автоматические напоминания за 15 минут планируются после подключения сервера. Без ответа запись не отменяется.</small>';a.append(d)}
 };render();
-})();</script>
+})();</script><style id="bg544-style">
+#app .bg543-partner .bg540-stats>div:nth-child(-n+2) h2{color:#927A50!important}
+#app .bg543-partner .bg540-stats>div:nth-child(n+3) h2{color:#24231F!important}
+#app .bg543-partner .bg540-stats h2{margin:8px 0!important}
+#app .bg543-partner .bg540-stats{gap:16px!important;margin:16px 0!important}
+#app .bg543-partner p{border-top:1px solid #DED5C7;padding-top:16px;margin:16px 0 0!important}
+#app .bg543-calc hr{border:0!important;height:1px!important;background:#DED5C7!important;margin:16px 0!important}
+#app .bg543-calc label{margin:12px 0!important}
+#app .bg543-calc input[type=range]{appearance:none;-webkit-appearance:none;background:transparent!important;border:0!important;box-shadow:none!important;height:32px!important;min-height:32px!important;padding:0!important;margin:4px 0 0!important;display:block;width:100%!important}
+#app .bg543-calc input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,#927A50 0%,#927A50 var(--bg544-fill,0%),#E5D5B9 var(--bg544-fill,0%),#E5D5B9 100%)}
+#app .bg543-calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#C5AF89;border:2px solid #927A50;box-shadow:none}
+#app .bg543-calc input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#E5D5B9}
+#app .bg543-calc input[type=range]::-moz-range-progress{height:6px;background:#927A50;border-radius:6px}
+#app .bg543-calc input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#C5AF89;border:2px solid #927A50}
+#app .bg543-calc input[type=range]:focus-visible{outline:2px solid #927A50;outline-offset:3px}
+</style><script>(function(){function paint(){document.querySelectorAll('#app .bg543-calc input[type=range]').forEach(i=>i.style.setProperty('--bg544-fill',((Number(i.value)-Number(i.min))/(Number(i.max)-Number(i.min))*100)+'%'))}const prev=render;render=function(){prev();paint()};document.addEventListener('input',e=>{if(e.target.matches('#app .bg543-calc input[type=range]'))paint()});render()})();</script>
