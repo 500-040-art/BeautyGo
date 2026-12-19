@@ -394,4 +394,12 @@ if(page==='profile'){let d=document.createElement('details');d.className='card b
 #app .bg543-calc input[type=range]::-moz-range-progress{height:6px;background:#927A50;border-radius:6px}
 #app .bg543-calc input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#C5AF89;border:2px solid #927A50}
 #app .bg543-calc input[type=range]:focus-visible{outline:2px solid #927A50;outline-offset:3px}
-</style><script>(function(){function paint(){document.querySelectorAll('#app .bg543-calc input[type=range]').forEach(i=>i.style.setProperty('--bg544-fill',((Number(i.value)-Number(i.min))/(Number(i.max)-Number(i.min))*100)+'%'))}const prev=render;render=function(){prev();paint()};document.addEventListener('input',e=>{if(e.target.matches('#app .bg543-calc input[type=range]'))paint()});render()})();</script>
+</style><script>(function(){function paint(){document.querySelectorAll('#app .bg543-calc input[type=range]').forEach(i=>i.style.setProperty('--bg544-fill',((Number(i.value)-Number(i.min))/(Number(i.max)-Number(i.min))*100)+'%'))}const prev=render;render=function(){prev();paint()};document.addEventListener('input',e=>{if(e.target.matches('#app .bg543-calc input[type=range]'))paint()});render()})();</script><script>(function(){
+function matches(o,n){let norm=v=>String(v||'').trim().toLowerCase().replace(/ё/g,'е');let a=norm(o.service),b=norm(n);return a===b||b==='укладка волос'&&a==='укладка'||b==='стрижка и укладка'&&a==='женская стрижка'}
+const prevRows=bg528Rows;bg528Rows=function(){let n=bg507Names[0];return prevRows().map(g=>({...g,matching:g.matching.filter(o=>!n||matches(o,n))})).filter(g=>g.matching.length)};
+const prevDirectory=bg538Directory;bg538Directory=function(){prevDirectory();if(page==='client'&&bg507Names.length){document.getElementById('bg538Directory')?.remove()}};
+const prevOpen=bg538Open;bg538Open=function(i){if(bg507Names.length){bg507Find();return}prevOpen(i)};
+const prevDetail=bgSalonDetail;bgSalonDetail=function(g,list){if(bgSalonBack==='visitresults'&&bg507Names.length)list=list.filter(o=>bg507Names.some(n=>matches(o,n)));return prevDetail(g,list)};
+const prevFind=bgComboFind;bgComboFind=function(list,names,mode){return prevFind(list.filter(o=>names.some(n=>matches(o,n))),names,'seq').filter(p=>names.every(n=>p.some(o=>matches(o,n))))};
+render();
+})();</script>
