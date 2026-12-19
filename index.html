@@ -212,4 +212,19 @@ const bg522Available=available;
 available=function(o){if(!bg522Available(o))return false;return !db.bookings.some(b=>b.status==='active'&&b.salon===o.salon&&b.city===o.city&&(b.date||day())===(o.date||day())&&(b.offerIds||[b.offer]).some(id=>{let x=db.offers.find(z=>z.id===id);return x&&x.service===o.service&&bgComboOverlap(x,o)}))};
 const bg522Render=render;render=function(){bg522Render();if(page==='combo'&&bg512Direct){let h=$('app').firstElementChild?.querySelector('h2');if(h&&h.textContent==='Ваш визит')h.textContent='Выбранные услуги'}};
 render();
+</script><style>
+.bg507-visit .bg507-picker{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;margin:8px 0}
+.bg507-visit .bg507-picker label{display:flex;align-items:center;gap:7px!important;min-height:44px!important;padding:7px!important;border:1px solid #ded6c8;border-radius:9px;background:#fffdfa;box-sizing:border-box;font-size:13px!important;overflow-wrap:anywhere}
+.bg507-visit .bg507-picker label:has(input:checked){background:#e5d8be;border-color:#ad946c}
+.bg507-visit .bg507-picker input{appearance:none;display:grid;place-items:center;border:1px solid #ad946c;border-radius:5px;background:white}
+.bg507-visit .bg507-picker input:checked{background:#ad946c}
+.bg507-visit .bg507-picker input:checked:after{content:'';width:5px;height:9px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-2px}
+.bg507-visit .bg507-visitbox{background:transparent;border:0;overflow:visible}
+.bg523-count{font-size:14px;color:#80653e;margin:8px 0}
+</style><script>
+const bg523Names=['Маникюр','Педикюр','Стрижка','Укладка волос','Окрашивание волос','Оформление бровей','Ламинирование бровей','Наращивание ресниц','Ламинирование ресниц','Депиляция','Эпиляция','Косметология','Массаж','Макияж','SPA'];
+function bg523Count(){let v=document.querySelector('.bg507-visit');if(!v)return;let b=v.lastElementChild;if(!bg507Names.length){b.textContent='Найти салоны';return}let list=bgComboPool().filter(o=>(!hot||o.discount>0)&&(!near||Number.isFinite(o.distance)&&o.distance<=radius)&&(period==='2h'||matchTime(o)));let groups=bgGroupRows(list);let n=groups.filter(g=>bg507Names.length===1?g.matching.some(o=>(o.service.toLowerCase().includes(bg507Names[0].toLowerCase())||infer(o)===bg507Names[0]||bg507Names[0]==='Укладка волос'&&/^укладка$/i.test(o.service))&&(period!=='2h'||stamp(o)<=Date.now()+7200000)):bgComboFind(g.matching,bg507Names,bg516Mode).some(p=>period!=='2h'||stamp(p[0])<=Date.now()+7200000)).length;b.textContent='Найти салоны · '+n;}
+bg507Pick=function(){let p=$('bg507Picker');if(!p)return;p.hidden=false;p.innerHTML='';for(let n of bg523Names){let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=bg507Names.includes(n);c.onchange=()=>{bg507Names=c.checked?[...bg507Names,n]:bg507Names.filter(x=>x!==n);bg507Selected();bg523Count()};l.append(c,document.createTextNode(n));p.append(l)}bg523Count()};
+const bg523Selected=bg507Selected;bg507Selected=function(){bg523Selected();let p=$('bg507Selected');if(p)p.hidden=true;bg523Count()};
+const bg523Render=render;render=function(){bg523Render();if(page==='client'){document.querySelector('.bg514-catalog')?.remove();let v=document.querySelector('.bg507-visit');if(v){let m=v.querySelector('.bg516-mode');if(m)m.addEventListener('change',bg523Count);bg507Pick();}}};render();
 </script></body></html>
