@@ -198,4 +198,18 @@ render();
 const bg521OriginalImage=bgMasterImage;
 bgMasterImage=function(o){let original=bg521OriginalImage(o);if(!o.bg5||original.includes('<img'))return original;let name=String(o.master||'');let ids={'Анна':44,'Мария':65,'Елена':68,'Ольга':47,'Ирина':32,'Наталья':25,'Светлана':45};let male=/^(Александр|Алексей|Дмитрий|Иван|Михаил|Сергей|Арт[её]м|Максим|Андрей|Никита|Роман|Денис|Павел|Владимир|Антон|Кирилл|Игорь|Олег|Руслан)/i.test(name);let hash=Array.from(name).reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);let url='https://randomuser.me/api/portraits/'+(male?'men':'women')+'/'+(ids[name]??(hash%90))+'.jpg';return '<img class="bg-detail-avatar" src="'+url+'" alt="Демонстрационный портрет мастера" title="Демонстрационное фото" onerror="this.outerHTML=\'<span class=&quot;bg-detail-avatar&quot;>♙</span>\'">'};
 render();
+</script><style>
+.bg507-visit .searchrow{height:48px!important;min-height:48px!important;padding:0 12px!important;box-sizing:border-box!important;align-items:center!important}
+.bg507-visit .searchrow input{height:46px!important;min-height:0!important;padding:0!important;margin:0!important;line-height:normal!important}
+.bg507-visit .searchrow button{height:36px!important;min-height:0!important;margin:0!important}
+.bg507-visit>button{height:48px!important;min-height:48px!important;padding:0 12px!important}
+#bgComboResults>.card{margin:0 0 12px!important;padding:14px!important}
+#bgComboResults>.card>button{width:100%!important;min-height:44px!important;margin:8px 0 0!important}
+.bg518-bookings .card{margin:0 0 12px!important}
+.bg518-bookings .card button{min-height:44px!important;margin:6px 6px 0 0!important}
+</style><script>
+const bg522Available=available;
+available=function(o){if(!bg522Available(o))return false;return !db.bookings.some(b=>b.status==='active'&&b.salon===o.salon&&b.city===o.city&&(b.date||day())===(o.date||day())&&(b.offerIds||[b.offer]).some(id=>{let x=db.offers.find(z=>z.id===id);return x&&x.service===o.service&&bgComboOverlap(x,o)}))};
+const bg522Render=render;render=function(){bg522Render();if(page==='combo'&&bg512Direct){let h=$('app').firstElementChild?.querySelector('h2');if(h&&h.textContent==='Ваш визит')h.textContent='Выбранные услуги'}};
+render();
 </script></body></html>
