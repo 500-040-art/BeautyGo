@@ -257,30 +257,12 @@ const bg529Render=render;render=function(){bg529Render();if(page==='client'){let
 .bg531-pay{display:grid;gap:10px}.bg531-pay .card{padding:12px!important;margin:0!important}.bg531-pay h2,.bg531-pay h3,.bg531-pay p{margin:0!important}.bg531-pay label{display:flex;align-items:center;gap:8px;margin:0!important;padding:7px 0!important}.bg531-pay input[type=radio],.bg531-pay input[type=checkbox]{flex:none;width:22px!important;height:22px!important;margin:0!important}.bg531-pay button{margin:0!important;min-height:44px}.bg531-pay details{font-size:13px}.bg531-pay small{display:block;line-height:1.35}.bg531-pay .bg531-line{display:flex;justify-content:space-between;gap:8px;align-items:center}.bg531-pay .bg531-line b{text-align:right}
 </style><script>
 checkout=function(a){let o=db.offers.find(x=>x.id===selectedOffer);if(!available(o)){a.innerHTML='<p>Окно уже недоступно.</p><button onclick="bg530Change()">К свободным окнам</button>';return}let total=Math.round(o.price*(1-o.discount/100)),deposit=Math.round(total*.1);a.innerHTML='<form class="checkout bg531-pay" onsubmit="confirmBook(event,'+o.id+')"><h2>Оплата</h2><section class="card"><div class="bg531-line"><b>'+esc(o.salon)+'</b><b>'+rub(total)+'</b></div><p>'+esc(o.service)+' · '+esc(o.master||'Любой мастер')+'</p><p>'+esc(dateLabel(o))+' · '+esc(o.time)+' · '+esc(o.duration||'—')+' мин</p><button type="button" class="alt" onclick="bg530Change()">Изменить запись</button></section><section class="card"><label><input type="radio" name="amountMode" value="deposit" checked> Бронь 10% — '+rub(deposit)+'</label><label><input type="radio" name="amountMode" value="full"> Полная оплата — '+rub(total)+'</label><small id="bg5balance">В салоне: '+rub(total-deposit)+'</small></section><section class="card"><label><input type="radio" name="payment" value="sbp" checked> СБП</label><label><input type="radio" name="payment" value="card"> Банковская карта</label></section><details><summary>Условия отмены и возврата</summary><p>При отмене или неявке — возврат 100% внесённой суммы. После начала записи результат визита уточняется перед возвратом. Реальные возвраты пока не подключены.</p></details><small>Демо: деньги не списываются.</small><label><input type="checkbox" required> Я понимаю, что это демозапись</label><button class="wide" id="payamount">Оплатить '+rub(deposit)+' (демо)</button></form>';let f=a.querySelector('form');f.addEventListener('change',()=>{let full=f.elements.amountMode.value==='full';$('payamount').textContent='Оплатить '+rub(full?total:deposit)+' (демо)';$('bg5balance').textContent='В салоне: '+rub(full?0:total-deposit)})};
-</script><style id="bg532-light">
-:root{color-scheme:light;--bg532-paper:#f5f1e9;--bg532-white:#fff;--bg532-ink:#29251f;--bg532-gold:#b49b73;--bg532-line:#ded5c7}
-html,body{background:var(--bg532-paper)!important;color:var(--bg532-ink)!important}
-header,.bottom{background:#fffdfa!important;color:var(--bg532-ink)!important;border-color:var(--bg532-line)!important}
-header{border-bottom:1px solid var(--bg532-line)}.bottom{border-top:1px solid var(--bg532-line);box-shadow:0 -4px 18px #372b170b}
-header h1,header small,.bottom span{color:var(--bg532-ink)!important}
-.bottom button,.bottom button:hover{background:transparent!important;color:#927a50!important;border:0!important;box-shadow:none!important}
-.bottom button svg{color:#927a50!important;stroke:currentColor!important}
-.bottom button.active,.bottom button[aria-current=page]{background:#eee5d5!important;border-radius:10px}
-body button{background:var(--bg532-gold)!important;color:#211c15!important;border-color:#a68b60!important}
-body button.alt,body button.guide-link{background:#fffdfa!important;color:var(--bg532-ink)!important;border-color:#c9b797!important}
-body button:disabled{opacity:.45!important}
-body .card,body dialog,body #modal:not(.guide-video-player){background:#fff!important;color:var(--bg532-ink)!important;border-color:var(--bg532-line)!important}
-body .hero,body .hero.clienthero{background:#eee5d5!important;color:var(--bg532-ink)!important}
-body .hero h1,body .hero h2,body .hero p,body .hero small{color:var(--bg532-ink)!important}
-body .guide-tile,body .guide-stage,body #modal.guide-video-player .guide-replay,body #installHelp .bg-install-logo{background:#eee5d5!important;color:var(--bg532-ink)!important}
-body .bg520-dark,body .bg-combo-plan,body .bg-detail-master{background:#fffdfa!important;color:var(--bg532-ink)!important;border-color:var(--bg532-line)!important}
-body .bg520-dark h3,body .bg-combo-plan>p:first-child,body .bg-combo-plan small,body .bg-detail-master small,body .bg520-rating{color:#75634c!important}
-body .bg-combo-plan section{border-color:var(--bg532-line)!important}
+</script><style id="bg533-hybrid">
+body .bg520-dark,body .bg-combo-plan,body .bg-detail-master{background:#fffdfa!important;color:#29251f!important;border-color:#ded5c7!important}
+body .bg520-dark h3,body .bg-combo-plan small,body .bg-detail-master small,body .bg520-rating{color:#75634c!important}
 body .bg-combo-plan .bg-detail-avatar,body .bg-detail-master .bg-detail-avatar{background:#eee5d5!important;color:#927a50!important}
-body .bg-detail-times button,body .bg520-times button,body .bg516-slot,body .bg-combo-plan button,body .bg-detail-master button{background:#fffdfa!important;color:var(--bg532-ink)!important;border-color:#c9b797!important}
-body .bg-detail-times button[aria-pressed=true],body .bg520-times button[aria-pressed=true],body .bg-detail-master button.active,body .bg-detail-master button.selected,body .filterbar button[aria-pressed=true],body button[aria-pressed=true]{background:#e5d5b9!important;color:#211c15!important;border-color:#a68b60!important}
-body .bg520-dark .bg-detail-confirm,body .bg-combo-plan>button,body .bg-combo-plan>button[onclick*="bgComboCheckout"],body .bg531-pay button.wide{background:var(--bg532-gold)!important;color:#211c15!important;border-color:#a68b60!important}
-body .visualcats button{background:#fff!important;color:var(--bg532-ink)!important}
-body input,body select,body textarea{color:var(--bg532-ink);accent-color:#927a50}
-body .bottom button{background:transparent!important;color:#927a50!important}
+body .bg-detail-times button,body .bg520-times button,body .bg516-slot,body .bg-combo-plan button,body .bg-detail-master button{background:#fffdfa!important;color:#29251f!important;border-color:#c9b797!important}
+body .bg-detail-times button[aria-pressed=true],body .bg520-times button[aria-pressed=true],body .bg-detail-master button.active,body .bg-detail-master button.selected,body .bg-detail-times button.selected,body .bg520-times button.selected{background:#e5d5b9!important;color:#211c15!important;border-color:#a68b60!important}
+body .bg520-dark .bg-detail-confirm,body .bg-combo-plan>button,body .bg531-pay button.wide{background:#b49b73!important;color:#211c15!important;border-color:#a68b60!important}
+body .bg531-pay .card,body .bg513-visit{background:#fff!important;color:#29251f!important;border-color:#ded5c7!important}
 </style>
