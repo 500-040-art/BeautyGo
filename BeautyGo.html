@@ -232,4 +232,12 @@ const bg523Render=render;render=function(){bg523Render();if(page==='client'){doc
 .bg507-visit{margin-top:16px!important}
 .bg507-visit .bg507-picker label{height:48px!important;min-height:48px!important;padding:5px 7px!important;line-height:1.15!important}
 .bg507-visit .bg507-picker{grid-auto-rows:48px}
-</style></body></html>
+</style><script>
+const bg528Render=render,bg528Results=renderResults,bg528Open=bgCityOpen;
+function bg528Rows(){let n=bg507Names[0];return bgRank(bgGroupRows(bgComboPool().filter(o=>matchTime(o)&&(!hot||o.discount>0)&&(!near||Number.isFinite(o.distance)&&o.distance<=radius)&&(!n||o.service.toLowerCase().includes(n.toLowerCase())||infer(o)===n||n==='Укладка волос'&&/^укладка$/i.test(o.service)))),near,sort==='price')}
+renderResults=function(){if(page!=='client')return bg528Results();let y=window.scrollY;render();window.scrollTo(0,y)};
+bg507Find=function(){if(bg507Names.length>1){bgComboNames=bg507Names.slice();bgComboMode=bg516Mode;bg512Direct=true;go('combo')}else go('visitresults')};
+bgCityOpen=function(i){if(page!=='visitresults')return bg528Open(i);bgCitySelected=window.bgCityRows[i];bgSalonBack='visitresults';go('citysalon')};
+render=function(){if(page==='visitresults'){let rows=bg528Rows();window.bgCityRows=rows;$('app').innerHTML='<button class="alt" onclick="go(\'client\')">← Изменить услуги и фильтры</button><h2>Салоны · '+rows.length+'</h2>'+rows.map((g,i)=>'<article class="card bg-city-card">'+bgSalonHeader(g)+(bgPromotion(g)?'<small>Продвижение · демо</small>':'')+'<button onclick="bgCityOpen('+i+')">Посмотреть салон</button></article>').join('')+(rows.length?'':'<p>Нет подходящих салонов. Измените фильтры.</p>');return}bg528Render();if(page==='client'){document.getElementById('bgCitySalons')?.remove();}};
+render();
+</script></body></html>
