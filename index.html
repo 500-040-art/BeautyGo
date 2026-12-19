@@ -240,4 +240,14 @@ bg507Find=function(){if(bg507Names.length>1){bgComboNames=bg507Names.slice();bgC
 bgCityOpen=function(i){if(page!=='visitresults')return bg528Open(i);bgCitySelected=window.bgCityRows[i];bgSalonBack='visitresults';go('citysalon')};
 render=function(){if(page==='visitresults'){let rows=bg528Rows();window.bgCityRows=rows;$('app').innerHTML='<button class="alt" onclick="go(\'client\')">← Изменить услуги и фильтры</button><h2>Салоны · '+rows.length+'</h2>'+rows.map((g,i)=>'<article class="card bg-city-card">'+bgSalonHeader(g)+(bgPromotion(g)?'<small>Продвижение · демо</small>':'')+'<button onclick="bgCityOpen('+i+')">Посмотреть салон</button></article>').join('')+(rows.length?'':'<p>Нет подходящих салонов. Измените фильтры.</p>');return}bg528Render();if(page==='client'){document.getElementById('bgCitySalons')?.remove();}};
 render();
+</script><style id="bg529-polish">
+.bg520-dark .bg-detail-confirm,.bg-combo-plan>button[onclick*="bgComboCheckout"]{background:#c8b38c!important;color:#191919!important;border:1px solid #c8b38c!important;font-weight:600!important;height:48px!important;min-height:48px!important;box-shadow:none!important}
+.bg520-dark .bg-detail-confirm:disabled{opacity:.45!important}
+.bg516-master>div,.bg-detail-person>div{line-height:1.55!important}
+.bg516-master small,.bg-detail-person small{display:inline-block;margin:3px 0!important}
+.bg529-salon-search{display:flex;gap:8px;margin:12px 0}
+.bg529-salon-search input{flex:1;min-width:0;height:44px;margin:0!important}
+.bg529-salon-search button{min-height:44px;margin:0!important}
+</style><script>
+const bg529Render=render;render=function(){bg529Render();if(page==='client'){let g=document.querySelector('.bg507-greet');if(g){let f=document.createElement('form');f.className='bg529-salon-search';f.innerHTML='<input aria-label="Название салона" placeholder="Найти салон по названию"><button type="submit">Найти</button>';f.onsubmit=e=>{e.preventDefault();let q=f.querySelector('input').value.trim();if(q)bgSearchSubmit(q)};g.after(f)}}let h=[...document.querySelectorAll('#app h1,#app h2,#app h3')].find(x=>x.textContent.trim()==='Запись подтверждена');if(h&&!h.previousElementSibling?.classList.contains('bg529-payment')){let p=document.createElement('div');p.className='bg529-payment';p.textContent='Демо-оплата прошла';p.style.cssText='color:#80653e;text-align:center;font-weight:600;margin:8px 0';h.before(p)}};render();
 </script></body></html>
