@@ -273,4 +273,4 @@ bgComboFind=function(list,names,mode){let normalized=names.map(n=>/^стрижк
 const bg536Pick=bg507Pick;
 bg507Pick=function(){bg536Pick();let p=$('bg507Picker');if(!p)return;for(let c of p.querySelectorAll('input[type=checkbox]')){let old=c.onchange;c.onchange=function(){old.call(c);if(bg507Names.includes('Стрижка и укладка')&&bg507Names.includes('Укладка волос')){bg507Names=bg507Names.filter(n=>n!=='Укладка волос');bg507Selected();bg507Pick()}}}};
 render();
-</script>
+</script><style id="bg537-selected">body .bg507-visit .bg507-picker label:has(input:checked){background:#24231F!important;color:#F4EFE6!important;border-color:#C5AF89!important}body .bg507-visit .bg507-picker label:has(input:checked) input{accent-color:#C5AF89!important}body .bg520-times button[aria-pressed=true],body .bg-detail-times button[aria-pressed=true],body .bg520-times button.selected,body .bg-detail-times button.selected{background:#24231F!important;color:#F4EFE6!important;border-color:#C5AF89!important}</style>
