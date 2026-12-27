@@ -507,3 +507,15 @@ render=function(){previous();if(page!=='nuri')return;const a=document.getElement
 
 <style>body .notice,body #installBar{display:none!important}</style>
 <script>(function(){const app=document.getElementById("app");function warn(){app.querySelectorAll("form").forEach(function(f){if(!f.querySelector("input[name=nickname],input[type=tel],input[type=email],textarea,input[name=name]")||f.querySelector(".nuri-demo-warning"))return;const n=document.createElement("small");n.className="nuri-demo-warning";n.textContent="Демо · используйте только вымышленные персональные данные";f.prepend(n);});}new MutationObserver(warn).observe(app,{childList:true,subtree:true});warn();})();</script>
+
+<style id="nuri-compact-home-20261227">
+body.nuri-home .nuri-top{height:48px}
+body.nuri-home .nuri-word{font-size:clamp(25px,7vw,36px);letter-spacing:3.5px}
+body.nuri-home .nuri-mark{width:50px;height:50px;object-fit:contain;right:calc(100% + 8px)}
+body.nuri-home .nuri-hero{aspect-ratio:709/225;box-sizing:border-box}
+body.nuri-home .nuri-tile{aspect-ratio:218/245;height:auto;min-height:0;box-sizing:border-box;padding:5px 3px;gap:2px;overflow:hidden}
+body.nuri-home .nuri-tile svg{width:27px;height:27px;flex-shrink:0}
+body.nuri-home .nuri-tile b{min-height:32px;line-height:1.12;padding:0 18px 0 3px;font-size:clamp(11px,3.1vw,18px)!important}
+body.nuri-home .nuri-tile:after{right:5px;bottom:7px;width:15px;height:15px;line-height:13px;font-size:16px}
+body.nuri-home .nuri-offers{margin-top:14px}
+</style>
