@@ -615,3 +615,12 @@ body.nuri-sport-section #app form#nuriNewForm.card .new-grid svg{width:24px!impo
 body.nuri-sport-section #app form#nuriNewForm.card > button{height:48px!important}
 body.nuri-sport-section #app form#nuriNewForm.card > [aria-live]:empty{display:none!important}
 </style>
+<style id="nuri-sport-165">
+body.nuri-sport-section #app form#nuriNewForm.card input[name="query"]{margin:0!important}
+body.nuri-sport-section #app form#nuriNewForm.card h2{padding:0!important;margin:0!important}
+body.nuri-sport-section #app form#nuriNewForm.card .new-days,body.nuri-sport-section #app form#nuriNewForm.card .new-row{align-items:stretch!important;overflow:hidden!important}
+body.nuri-sport-section #app form#nuriNewForm.card .sport-native-wrap{position:relative!important;display:block!important;overflow:hidden!important;width:100%!important;min-width:0!important;height:48px!important;box-sizing:border-box!important;border:1px solid #bba783;border-radius:10px;background:#fffdfa}
+body.nuri-sport-section #app form#nuriNewForm.card .sport-native-wrap input{position:absolute!important;inset:0!important;opacity:0!important;width:100%!important;height:100%!important;z-index:2!important}
+body.nuri-sport-section #app form#nuriNewForm.card .sport-native-wrap span{display:flex;align-items:center;justify-content:center;height:100%;font-size:14px;white-space:nowrap;pointer-events:none}
+body.nuri-sport-section #app form#nuriNewForm.card .new-days .sport-native-wrap span{font-size:12px}
+</style><script>(function(){const prev=render;render=function(){prev();if(page!=="nuriSport")return;const f=document.getElementById("nuriNewForm");if(!f)return;const d=f.elements.date,t=f.elements.time;function wrap(input,format){const w=document.createElement("div"),v=document.createElement("span");w.className="sport-native-wrap";input.before(w);w.append(v,input);const sync=()=>{v.textContent=format(input.value)};input.addEventListener("input",sync);input.addEventListener("change",sync);sync();return sync}const sync=wrap(d,v=>v?v.split("-").reverse().join("."):"Дата");wrap(t,v=>v||"Время");f.querySelectorAll(".new-days button").forEach(b=>b.addEventListener("click",sync));};render()})();</script>
