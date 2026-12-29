@@ -658,3 +658,4 @@ function booking(price){reset("Дата и время");btn("← К услуга
 grid.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.category){category=b.dataset.category;kind=""}else if(b.closest(".sport-inline"))kind=b.textContent.trim();flow.replaceChildren()});q.addEventListener("input",()=>flow.replaceChildren())};render()})();</script>
 
 <style>#app .nuri-picks button[data-pick="0"],#app .nuri-picks button[data-pick="2"],#app .nuri-picks button[data-pick="5"]{display:none!important}</style>
+<style>#app .nuri-picks button[data-pick="1"]{order:1}#app .nuri-picks button[data-pick="3"]{order:2}#app .nuri-picks button[data-pick="8"]{order:3}#app .nuri-picks button[data-pick="6"]{order:4}#app .nuri-picks button[data-pick="7"]{order:5}#app .nuri-picks button[data-pick="4"]{order:6}</style>
