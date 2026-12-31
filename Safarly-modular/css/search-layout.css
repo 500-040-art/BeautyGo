@@ -1,6 +1,12 @@
 #booking.panel { background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
 @media(max-width:767px){#booking.panel {width:calc(100vw - 24px);max-width:calc(100vw - 24px);margin-left:calc(50% - 50vw + 12px);margin-right:0;box-sizing:border-box;}}
 
-/* Individual outlines for travel mode buttons */
-#booking .tabs > label { outline: 1px solid #b9c6bf; outline-offset: -1px; box-sizing: border-box; }
-#booking .tabs { gap: 5px; }
+/* Separate travel mode cards */
+#booking .tabs { display:flex; background:transparent !important; padding:0 !important; gap:5px !important; border-radius:0 !important; }
+#booking .tabs > label { flex:1 1 0; min-width:0; box-sizing:border-box; border:1px solid #91a69b !important; outline:none !important; border-radius:14px !important; background:#faf9f5 !important; color:#063d34 !important; }
+#booking .tabs > label svg { color:inherit !important; stroke:currentColor !important; }
+#booking .tabs > label[for="m-flights"] svg { stroke:none !important; fill:currentColor !important; }
+#booking:has(#m-hotels:checked) .tabs > label[for="m-hotels"], #booking #m-hotels:checked ~ .tabs > label[for="m-hotels"],
+#booking:has(#m-tours:checked) .tabs > label[for="m-tours"], #booking #m-tours:checked ~ .tabs > label[for="m-tours"],
+#booking:has(#m-flights:checked) .tabs > label[for="m-flights"], #booking #m-flights:checked ~ .tabs > label[for="m-flights"],
+#booking:has(#m-cruises:checked) .tabs > label[for="m-cruises"], #booking #m-cruises:checked ~ .tabs > label[for="m-cruises"] { background:#063d34 !important; color:#fff !important; border-color:#063d34 !important; font-weight:700; }
