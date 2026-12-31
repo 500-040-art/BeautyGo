@@ -1,0 +1,1 @@
+if(window.visualViewport){const fitPicker=()=>{document.documentElement.style.setProperty("--picker-height",visualViewport.height+"px");document.documentElement.style.setProperty("--picker-top",visualViewport.offsetTop+"px")};visualViewport.addEventListener("resize",fitPicker);visualViewport.addEventListener("scroll",fitPicker);fitPicker()}

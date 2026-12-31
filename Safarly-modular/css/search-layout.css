@@ -1,0 +1,2 @@
+#booking.panel { background: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+@media(max-width:767px){#booking.panel {width:calc(100vw - 24px);max-width:calc(100vw - 24px);margin-left:calc(50% - 50vw + 12px);margin-right:0;box-sizing:border-box;}}

@@ -1,0 +1,1 @@
+cities.push(['Kuala Lumpur','Malaysia','KUL'],['Sharm El Sheikh','Egypt','SSH'],['Phuket','Thailand','HKT']);
